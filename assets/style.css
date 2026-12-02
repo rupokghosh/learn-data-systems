@@ -191,6 +191,8 @@ table.tradeoffs { width: 100%; border-collapse: collapse; font: 14px/1.5 var(--s
 .progress-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width 400ms var(--ease-out); }
 .index-part-title em { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--green); margin-left: 10px; font-variant-numeric: tabular-nums; }
 .read-count.done { color: var(--green); }
+.reset-row { font: 13px/1.5 var(--sans); color: var(--ink-3); margin: 3em 0 0; }
+.reset-row + .index-part { margin-top: 2em; }
 .read-progress { margin-top: 14px; padding: 14px 0 2px; border-top: 1px solid var(--line); }
 .read-progress-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
 .read-progress-label a { color: var(--ink-3); }

@@ -30,7 +30,7 @@
   <div id="chapters"></div>
 </main>
 <script type="module">
-  import { PARTS, isRead, progress } from "./assets/site.js";
+  import { PARTS, isRead, progress, resetRead } from "./assets/site.js";
   const chapterHtml = (c) => {
     if (!c.lessons.length) {
       return `<h3 class="index-chapter soon" id="chapter-${c.n}"><span>Chapter ${c.n} · ${c.title}</span><span class="read-count">Coming later</span></h3>`;
@@ -42,8 +42,16 @@
       <li class="${isRead(l.slug) ? "read" : ""}"><a href="lessons/${l.slug}.html"><span class="num">${c.n}.${i + 1}</span><span><span class="t">${l.title}</span><span class="d">${isRead(l.slug) ? `<span class="read-mark">Read</span>` : ""}${l.desc}</span></span></a></li>`).join("")}
     </ol>`;
   };
+  // Only shown once something has been read. Asks once inline before wiping anything.
+  let confirming = false;
+  const resetHtml = () => {
+    if (!progress().read) return "";
+    return `<p class="reset-row">${confirming
+      ? `Mark all ${progress().total} lessons as unread? <button class="link-btn" data-reset-yes>Yes, reset</button> · <button class="link-btn" data-reset-no>Cancel</button>`
+      : `Your progress is saved in this browser only. <button class="link-btn" data-reset>Reset progress</button>`}</p>`;
+  };
   const render = () => {
-    document.getElementById("chapters").innerHTML = PARTS.map((p) => {
+    document.getElementById("chapters").innerHTML = resetHtml() + PARTS.map((p) => {
       const pp = progress(p.chapters.flatMap((c) => c.lessons));
       return `
     <section class="index-part" id="part-${p.n}">
@@ -53,6 +61,16 @@
     }).join("");
   };
   render();
+  document.getElementById("chapters").addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.matches("[data-reset]")) confirming = true;
+    else if (t.matches("[data-reset-yes]")) { resetRead(); confirming = false; }
+    else if (t.matches("[data-reset-no]")) confirming = false;
+    else return;
+    render();
+    document.querySelector("[data-reset-yes], [data-reset]")?.focus();
+  });
   // Coming back with the browser's back button can restore a cached page; refresh the marks.
   addEventListener("pageshow", render);
 </script>

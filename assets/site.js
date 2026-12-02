@@ -138,6 +138,10 @@ export function setRead(slug, value) {
   if (value) r[slug] = Date.now(); else delete r[slug];
   try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch { /* storage unavailable: tracking is best effort */ }
 }
+// Forget every lesson read in this browser.
+export function resetRead() {
+  try { localStorage.removeItem(READ_KEY); } catch { /* storage unavailable: nothing was saved */ }
+}
 // How much of a list of lessons has been read: { read, total, pct }. Defaults to the whole course.
 export function progress(lessons = ALL) {
   const read = lessons.filter((l) => isRead(l.slug)).length;
